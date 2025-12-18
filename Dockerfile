@@ -1,0 +1,9 @@
+# Start with a base image containing java runtime
+FROM eclipse-temurin:17-jdk
+# Make port 8080 available to the world outside this container
+EXPOSE 8080
+
+ADD target/spring-boot-docker-maven.jar spring-boot-docker-maven.jar
+
+# Run the jar file
+ENTRYPOINT ["java", "-jar", "spring-boot-docker-maven.jar"]
